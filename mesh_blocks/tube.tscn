@@ -1,0 +1,54 @@
+[gd_scene load_steps=2 format=3 uid="uid://cmladc2pb8pxy"]
+
+[ext_resource type="PackedScene" uid="uid://d1um2dtuu7sop" path="res://space/terrain_sideCliff.glb" id="1_ihsgp"]
+
+[node name="Node3D" type="Node3D"]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="terrain_sideCliff102" parent="." instance=ExtResource("1_ihsgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -3)
+
+[node name="terrain_sideCliff107" parent="." instance=ExtResource("1_ihsgp")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.999999, 0, 3)
+
+[node name="terrain_sideCliff111" parent="." instance=ExtResource("1_ihsgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, -2)
+
+[node name="terrain_sideCliff112" parent="." instance=ExtResource("1_ihsgp")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0.999999, 0.5, 2)
+
+[node name="terrain_sideCliff114" parent="." instance=ExtResource("1_ihsgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -3)
+
+[node name="terrain_sideCliff115" parent="." instance=ExtResource("1_ihsgp")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 2, 0, 3)
+
+[node name="terrain_sideCliff116" parent="." instance=ExtResource("1_ihsgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, -2)
+
+[node name="terrain_sideCliff117" parent="." instance=ExtResource("1_ihsgp")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 2, 0.5, 2)
+
+[node name="terrain_sideCliff118" parent="." instance=ExtResource("1_ihsgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -3)
+
+[node name="terrain_sideCliff119" parent="." instance=ExtResource("1_ihsgp")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 3, 0, 3)
+
+[node name="terrain_sideCliff120" parent="." instance=ExtResource("1_ihsgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, -2)
+
+[node name="terrain_sideCliff121" parent="." instance=ExtResource("1_ihsgp")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 3, 0.5, 2)
+
+[node name="terrain_sideCliff122" parent="." instance=ExtResource("1_ihsgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -3)
+
+[node name="terrain_sideCliff123" parent="." instance=ExtResource("1_ihsgp")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 4, 0, 3)
+
+[node name="terrain_sideCliff124" parent="." instance=ExtResource("1_ihsgp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, -2)
+
+[node name="terrain_sideCliff125" parent="." instance=ExtResource("1_ihsgp")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 4, 0.5, 2)

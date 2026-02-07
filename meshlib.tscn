@@ -1,0 +1,68 @@
+[gd_scene load_steps=15 format=3 uid="uid://cnvg2xnk2cmr3"]
+
+[ext_resource type="ArrayMesh" uid="uid://bt2ciupjtwsut" path="res://space_obj/terrain.obj" id="1_06va8"]
+[ext_resource type="ArrayMesh" uid="uid://2ygojl0fldsl" path="res://space_obj/terrain_ramp.obj" id="2_you4t"]
+[ext_resource type="ArrayMesh" uid="uid://dbistdhbm7ech" path="res://space_obj/terrain_rampLarge.obj" id="3_np5ei"]
+[ext_resource type="ArrayMesh" uid="uid://bnsw00n44c1f8" path="res://space_obj/terrain_rampLarge_detailed.obj" id="4_qe020"]
+[ext_resource type="ArrayMesh" uid="uid://ctahomwy88qlo" path="res://space_obj/terrain_roadCorner.obj" id="5_httnk"]
+[ext_resource type="ArrayMesh" uid="uid://bkwnav1cfck4a" path="res://space_obj/terrain_roadCross.obj" id="6_sq5f2"]
+[ext_resource type="ArrayMesh" uid="uid://dg1x8wku04ptx" path="res://space_obj/terrain_roadEnd.obj" id="7_4jc4v"]
+[ext_resource type="ArrayMesh" uid="uid://dm1wlunytaoh5" path="res://space_obj/terrain_roadSplit.obj" id="8_2y43s"]
+[ext_resource type="ArrayMesh" uid="uid://bq78rjljv7vaw" path="res://space_obj/terrain_roadStraight.obj" id="9_5r3ld"]
+[ext_resource type="ArrayMesh" uid="uid://86sl31uosgco" path="res://space_obj/terrain_side.obj" id="10_ut354"]
+[ext_resource type="ArrayMesh" uid="uid://dlpbugjywjbhc" path="res://space_obj/terrain_sideCliff.obj" id="11_cps0s"]
+[ext_resource type="ArrayMesh" uid="uid://dp8d43vuxp6sm" path="res://space_obj/terrain_sideCorner.obj" id="12_v8qf1"]
+[ext_resource type="ArrayMesh" uid="uid://uoccw3ptnjbq" path="res://space_obj/terrain_sideCornerInner.obj" id="13_wflme"]
+[ext_resource type="ArrayMesh" uid="uid://b6lrsp5r33l2a" path="res://space_obj/terrain_sideEnd.obj" id="14_5knlv"]
+
+[node name="SpaceTerrain" type="Node3D"]
+
+[node name="Terrain" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_06va8")
+
+[node name="TerrainRamp" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_you4t")
+
+[node name="TerrainRampLarge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+mesh = ExtResource("3_np5ei")
+
+[node name="TerrainRampLargeDetailed" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6)
+mesh = ExtResource("4_qe020")
+
+[node name="TerrainRoadCorner" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
+mesh = ExtResource("5_httnk")
+
+[node name="TerrainRoadCross" type="MeshInstance3D" parent="."]
+mesh = ExtResource("6_sq5f2")
+
+[node name="TerrainRoadEnd" type="MeshInstance3D" parent="."]
+mesh = ExtResource("7_4jc4v")
+
+[node name="TerrainRoadSplit" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
+mesh = ExtResource("8_2y43s")
+
+[node name="TerrainRoadStraight" type="MeshInstance3D" parent="."]
+mesh = ExtResource("9_5r3ld")
+
+[node name="TerrainSide" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = ExtResource("10_ut354")
+
+[node name="TerrainSideCliff" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+mesh = ExtResource("11_cps0s")
+
+[node name="TerrainSideCorner" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
+mesh = ExtResource("12_v8qf1")
+
+[node name="TerrainSideCornerInner" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.5)
+mesh = ExtResource("13_wflme")
+
+[node name="TerrainSideEnd" type="MeshInstance3D" parent="."]
+mesh = ExtResource("14_5knlv")

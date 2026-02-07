@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://cxhtrcb0kerd"]
+
+[ext_resource type="Script" path="res://npc_spawner.gd" id="1_slr0s"]
+
+[sub_resource type="Curve2D" id="Curve2D_g6xf8"]
+
+[sub_resource type="Curve2D" id="Curve2D_hl10c"]
+
+[sub_resource type="Curve2D" id="Curve2D_738t5"]
+
+[sub_resource type="Curve2D" id="Curve2D_bln0a"]
+
+[node name="NPCSpawner" type="Node3D"]
+script = ExtResource("1_slr0s")
+
+[node name="PathA" type="Path2D" parent="."]
+curve = SubResource("Curve2D_g6xf8")
+
+[node name="Follow" type="PathFollow2D" parent="PathA"]
+loop = false
+
+[node name="PathB" type="Path2D" parent="."]
+curve = SubResource("Curve2D_hl10c")
+
+[node name="Follow" type="PathFollow2D" parent="PathB"]
+loop = false
+
+[node name="PathC" type="Path2D" parent="."]
+curve = SubResource("Curve2D_738t5")
+
+[node name="Follow" type="PathFollow2D" parent="PathC"]
+loop = false
+
+[node name="PathD" type="Path2D" parent="."]
+curve = SubResource("Curve2D_bln0a")
+
+[node name="Follow" type="PathFollow2D" parent="PathD"]
+loop = false

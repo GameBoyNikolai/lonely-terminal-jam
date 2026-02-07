@@ -1,0 +1,132 @@
+[gd_scene load_steps=12 format=3 uid="uid://po4almiqv028"]
+
+[ext_resource type="Script" path="res://music_player.gd" id="1_lo6m3"]
+[ext_resource type="AudioStream" uid="uid://c6xd7tghicdcw" path="res://Ambiance.wav" id="1_ojh60"]
+[ext_resource type="AudioStream" uid="uid://b3ge8oa420wo5" path="res://Talking.wav" id="3_4buq5"]
+
+[sub_resource type="Animation" id="Animation_8heym"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-80.0]
+}
+
+[sub_resource type="Animation" id="Animation_682nu"]
+resource_name = "fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.0647041, 0.0603711),
+"update": 0,
+"values": [-80.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_god6a"]
+resource_name = "fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -80.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xqu3e"]
+_data = {
+"RESET": SubResource("Animation_8heym"),
+"fade_in": SubResource("Animation_682nu"),
+"fade_out": SubResource("Animation_god6a")
+}
+
+[sub_resource type="Animation" id="Animation_226xk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-80.0]
+}
+
+[sub_resource type="Animation" id="Animation_orlpb"]
+resource_name = "fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.133972, 0.0647043),
+"update": 0,
+"values": [-80.0, -10.407]
+}
+
+[sub_resource type="Animation" id="Animation_2opmm"]
+resource_name = "fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:volume_db")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.112657, 0.148651),
+"update": 0,
+"values": [-10.407, -80.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qdnnx"]
+_data = {
+"RESET": SubResource("Animation_226xk"),
+"fade_in": SubResource("Animation_orlpb"),
+"fade_out": SubResource("Animation_2opmm")
+}
+
+[node name="MusicPlayer" type="Node3D"]
+script = ExtResource("1_lo6m3")
+
+[node name="Ambiance" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_ojh60")
+volume_db = -80.0
+autoplay = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Ambiance"]
+libraries = {
+"": SubResource("AnimationLibrary_xqu3e")
+}
+
+[node name="Dialog" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_4buq5")
+volume_db = -80.0
+autoplay = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Dialog"]
+libraries = {
+"": SubResource("AnimationLibrary_qdnnx")
+}

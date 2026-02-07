@@ -1,0 +1,400 @@
+[gd_scene load_steps=22 format=3 uid="uid://cffipxt0vihfq"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_50tdn"]
+[ext_resource type="PackedScene" uid="uid://qhrej0dhwjpk" path="res://spaceport/pipe.glb" id="1_xb4v2"]
+[ext_resource type="Texture2D" uid="uid://cc7bb31jh6u8o" path="res://aliens/alien_1.png" id="3_2yhvi"]
+[ext_resource type="Script" path="res://HUD.gd" id="3_whvyo"]
+[ext_resource type="Shader" path="res://advanced_postprocess.gdshader" id="5_4mx0e"]
+
+[sub_resource type="Gradient" id="Gradient_pkjob"]
+colors = PackedColorArray(0.260106, 0.517459, 0.432576, 1, 0.66592, 0.392984, 0.303984, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pjl2t"]
+frequency = 0.0391
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_iejga"]
+color_ramp = SubResource("Gradient_pkjob")
+noise = SubResource("FastNoiseLite_pjl2t")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jt4ra"]
+albedo_texture = SubResource("NoiseTexture2D_iejga")
+uv1_triplanar = true
+
+[sub_resource type="Animation" id="Animation_y68kd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_65s5w"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_8cnlq"]
+resource_name = "walk"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qb3to"]
+_data = {
+"RESET": SubResource("Animation_y68kd"),
+"idle": SubResource("Animation_65s5w"),
+"walk": SubResource("Animation_8cnlq")
+}
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dddk6"]
+radius = 0.313086
+
+[sub_resource type="Theme" id="Theme_r5gjq"]
+default_font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_fksly"]
+font_size = 1
+outline_size = 25
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_dcpb7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:label_settings:font_size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.225147]
+}
+
+[sub_resource type="Animation" id="Animation_p772b"]
+resource_name = "key_found"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 2.9851),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:label_settings:font_size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1, 86]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.4, 0.5, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.300197, 0.301942, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0wvm4"]
+_data = {
+"RESET": SubResource("Animation_dcpb7"),
+"key_found": SubResource("Animation_p772b")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s1n82"]
+render_priority = 0
+shader = ExtResource("5_4mx0e")
+
+[sub_resource type="QuadMesh" id="QuadMesh_0rucy"]
+material = SubResource("ShaderMaterial_s1n82")
+flip_faces = true
+size = Vector2(100, 100)
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+collision_layer = 3
+script = ExtResource("1_50tdn")
+speed = 3.0
+cam_speed = 0.3
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="pipe2" parent="Pivot" instance=ExtResource("1_xb4v2")]
+transform = Transform3D(2.2, 0, 0, 0, 2.4, 0, 0, 0, 2.2, 0, 0.160203, 0)
+
+[node name="pipe" parent="Pivot/pipe2" index="0"]
+cast_shadow = 3
+surface_material_override/0 = SubResource("StandardMaterial3D_jt4ra")
+
+[node name="Sprite3D" type="Sprite3D" parent="Pivot"]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 1.03618, 0)
+cast_shadow = 0
+modulate = Color(0.804743, 0.804743, 0.804743, 1)
+billboard = 2
+texture_filter = 2
+render_priority = 1
+texture = ExtResource("3_2yhvi")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Pivot/Sprite3D"]
+libraries = {
+"": SubResource("AnimationLibrary_qb3to")
+}
+autoplay = "walk"
+speed_scale = 1.318
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.01471, 0)
+shape = SubResource("CylinderShape3D_dddk6")
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+theme = SubResource("Theme_r5gjq")
+script = ExtResource("3_whvyo")
+
+[node name="HBoxContainer" type="VBoxContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -275.0
+offset_top = 98.0
+offset_right = -6.0
+offset_bottom = 765.0
+grow_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="ResourceCount" type="Label" parent="HUD/HBoxContainer"]
+layout_mode = 2
+text = "Jokes: 0"
+
+[node name="EnergyBar" type="HBoxContainer" parent="HUD"]
+layout_mode = 0
+offset_left = -846.0
+offset_top = 992.0
+offset_right = -85.0
+offset_bottom = 1064.0
+theme_override_constants/separation = 40
+
+[node name="Label" type="Label" parent="HUD/EnergyBar"]
+layout_mode = 2
+text = "Social Battery"
+
+[node name="Control" type="Control" parent="HUD/EnergyBar"]
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="HUD/EnergyBar/Control"]
+layout_mode = 2
+offset_left = -4.0
+offset_top = 15.0
+offset_right = 615.0
+offset_bottom = 56.0
+color = Color(0.332881, 0.332881, 0.332881, 1)
+
+[node name="Energy" type="ColorRect" parent="HUD/EnergyBar/Control"]
+layout_mode = 2
+offset_left = -4.0
+offset_top = 15.0
+offset_right = 615.0
+offset_bottom = 56.0
+color = Color(0.258824, 1, 0.396078, 1)
+
+[node name="KeyFound" type="Label" parent="HUD"]
+visible = false
+layout_mode = 0
+offset_left = -1350.0
+offset_top = 458.0
+offset_right = -513.0
+offset_bottom = 596.0
+rotation = -0.225147
+pivot_offset = Vector2(419, 69)
+text = "Trash Key Found!"
+label_settings = SubResource("LabelSettings_fksly")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/KeyFound"]
+libraries = {
+"": SubResource("AnimationLibrary_0wvm4")
+}
+
+[node name="Retry" type="Control" parent="HUD"]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -1939.0
+offset_top = -18.0
+offset_right = 21.0
+offset_bottom = 1106.0
+grow_horizontal = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Retry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.160784, 0.160784, 0.160784, 0.572549)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Retry"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -236.5
+offset_top = -64.5
+offset_right = 236.5
+offset_bottom = 64.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label2" type="Label" parent="HUD/Retry/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 81
+text = "You ran out of energy."
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="HUD/Retry/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 66
+text = "'Space' to retry"
+horizontal_alignment = 1
+
+[node name="Win" type="Control" parent="HUD"]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -1939.0
+offset_top = -18.0
+offset_right = 21.0
+offset_bottom = 1106.0
+grow_horizontal = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Win"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.160784, 0.160784, 0.160784, 0.572549)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Win"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -236.5
+offset_top = -64.5
+offset_right = 236.5
+offset_bottom = 64.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label2" type="Label" parent="HUD/Win/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 81
+text = "You are now the Spaceport President"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="HUD/Win/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 66
+text = "'Space' to replay"
+horizontal_alignment = 1
+
+[node name="CameraPivot" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 3.4, 3.7)
+rotation_order = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CameraPivot/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.129422, -1.57583)
+visible = false
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_0rucy")
+
+[connection signal="energy_changed" from="." to="HUD" method="_on_player_energy_changed"]
+[connection signal="inventory_changed" from="." to="HUD" method="_on_player_inventory_changed"]
+
+[editable path="Pivot/pipe2"]

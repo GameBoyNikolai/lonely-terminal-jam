@@ -1,0 +1,702 @@
+[gd_scene load_steps=38 format=3 uid="uid://cdw2h2brsoyyq"]
+
+[ext_resource type="Script" path="res://npc_dialog.gd" id="1_2n5em"]
+[ext_resource type="Script" path="res://test_jokes.gd" id="1_wh2x3"]
+[ext_resource type="Texture2D" uid="uid://5booajgms5ep" path="res://page_background.png" id="2_vvpks"]
+[ext_resource type="Script" path="res://speech_box.gd" id="2_wk72l"]
+[ext_resource type="Script" path="res://QuickJokes.gd" id="3_eyqy3"]
+[ext_resource type="Texture2D" uid="uid://ci6pllel1tmth" path="res://qte_gray.png" id="3_s1dfe"]
+[ext_resource type="Texture2D" uid="uid://bbri237mmsnxq" path="res://qte_green.png" id="4_fp8xq"]
+[ext_resource type="Texture2D" uid="uid://dm7h57771wiqx" path="res://qte_arrow.png" id="5_hbhof"]
+[ext_resource type="Script" path="res://basic_qte.gd" id="6_cmla8"]
+[ext_resource type="Script" path="res://quick_sobs.gd" id="6_xcbxy"]
+[ext_resource type="Script" path="res://quick_stocks.gd" id="7_4o0ah"]
+[ext_resource type="Script" path="res://take_jokes.gd" id="10_3p1b3"]
+[ext_resource type="Script" path="res://exchange.gd" id="11_do576"]
+[ext_resource type="Script" path="res://heal_energy.gd" id="12_8s7rq"]
+[ext_resource type="Script" path="res://neq_qte.gd" id="14_trs4o"]
+[ext_resource type="AudioStream" uid="uid://bphgcno4rxxu6" path="res://fx/click1.ogg" id="15_1piu3"]
+[ext_resource type="Script" path="res://exchange_qt.gd" id="15_g6ci7"]
+[ext_resource type="Texture2D" uid="uid://dfe6almy4uy5p" path="res://qte_green_circle.png" id="16_ink72"]
+[ext_resource type="Script" path="res://negotiation.gd" id="16_j1jrf"]
+[ext_resource type="AudioStream" uid="uid://c7cdctkp6arc6" path="res://fx/ear_hit2.ogg" id="16_kl5iv"]
+[ext_resource type="Texture2D" uid="uid://cpmpu2jreon5b" path="res://qte_dark_gray.png" id="17_8dgxe"]
+[ext_resource type="Texture2D" uid="uid://c8qi5lt2alt74" path="res://qte_red_arrow.png" id="17_b2l5j"]
+[ext_resource type="AudioStream" uid="uid://brxe0j6xm76eq" path="res://fx/ear_miss.ogg" id="17_nw5mr"]
+[ext_resource type="AudioStream" uid="uid://dscjsd3qi5t0b" path="res://fx/error_003.ogg" id="17_oades"]
+[ext_resource type="AudioStream" uid="uid://cpvlpw2l52xq1" path="res://fx/confirmation_002.ogg" id="18_qcjhk"]
+[ext_resource type="Script" path="res://chat.gd" id="20_pdef0"]
+[ext_resource type="Texture2D" uid="uid://c4hcgqthhilxh" path="res://ear.png" id="21_ai0gh"]
+
+[sub_resource type="Theme" id="Theme_ev1wu"]
+default_font_size = 44
+
+[sub_resource type="Gradient" id="Gradient_n8428"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.444444, 0.472222, 0.5, 0.527778, 1)
+colors = PackedColorArray(0.396078, 0.396078, 0.396078, 1, 0.396078, 0.396078, 0.396078, 1, 0, 1, 0, 1, 0.396078, 0.396078, 0.396078, 1, 0.396078, 0.396078, 0.396078, 1, 0.396889, 0.396889, 0.396889, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 36
+
+[sub_resource type="Curve2D" id="Curve2D_mx8n5"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 160, 745, 0, 0, 0, 0, 540, 914, 0, 0, 0, 0, 936, 842)
+}
+point_count = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wfkwm"]
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ucy7"]
+bg_color = Color(0.32411, 0.690789, 0.417779, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="Curve2D" id="Curve2D_a8y2h"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 128, 752, -111.34, 0.840896, 111.34, -0.840896, 334, 518, 51.8493, -75.9334, -51.8493, 75.9334, 586, 834, 0, 0, 0, 0, 180, 844)
+}
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_34a8j"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sudjh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ale3"]
+size = Vector2(21, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2esoy"]
+size = Vector2(23.3333, 22.6667)
+
+[node name="Dialog" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ev1wu")
+script = ExtResource("1_2n5em")
+
+[node name="SpeechBox" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 40.0
+offset_right = 740.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_wk72l")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="SpeechBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_vvpks")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="MarginContainer" type="MarginContainer" parent="SpeechBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="Label" type="Label" parent="SpeechBox/MarginContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.359069, 0.359069, 0.359069, 1)
+text = "Here's where NPC text can go"
+autowrap_mode = 3
+
+[node name="TestJokes" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_wh2x3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TestJokes"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 296.0
+offset_top = 206.5
+offset_right = 816.0
+offset_bottom = 401.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TestJokes/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 65
+
+[node name="Label" type="Label" parent="TestJokes/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Want some Jokes pal?"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TestJokes/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 50
+
+[node name="Yes" type="Button" parent="TestJokes/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Heck yeah!"
+
+[node name="No" type="Button" parent="TestJokes/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "No way
+"
+
+[node name="QuickJokes" type="Control" parent="." node_paths=PackedStringArray("dialog_panel", "qte_game")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_eyqy3")
+dialog_panel = NodePath("../SpeechBox")
+qte_game = NodePath("../NewQTE")
+
+[node name="QuickSobs" type="Control" parent="." node_paths=PackedStringArray("dialog_panel", "qte_game")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_xcbxy")
+dialog_panel = NodePath("../SpeechBox")
+qte_game = NodePath("../NewQTE")
+
+[node name="QuickStocks" type="Control" parent="." node_paths=PackedStringArray("dialog_panel", "qte_game")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_4o0ah")
+dialog_panel = NodePath("../SpeechBox")
+qte_game = NodePath("../NewQTE")
+
+[node name="QTE" type="Node2D" parent="." node_paths=PackedStringArray("left", "right")]
+visible = false
+position = Vector2(200, 300)
+script = ExtResource("6_cmla8")
+left = NodePath("Bar/QteGray")
+right = NodePath("Bar/QteGray14")
+
+[node name="Bar" type="Node2D" parent="QTE"]
+
+[node name="QteGray" type="Sprite2D" parent="QTE/Bar"]
+position = Vector2(40, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray2" type="Sprite2D" parent="QTE/Bar"]
+position = Vector2(72, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray3" type="Sprite2D" parent="QTE/Bar"]
+position = Vector2(104, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray4" type="Sprite2D" parent="QTE/Bar"]
+position = Vector2(136, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray5" type="Sprite2D" parent="QTE/Bar"]
+position = Vector2(168, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray6" type="Sprite2D" parent="QTE/Bar"]
+position = Vector2(200, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray7" type="Sprite2D" parent="QTE/Bar"]
+position = Vector2(232, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray8" type="Sprite2D" parent="QTE/Bar"]
+position = Vector2(264, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray9" type="Sprite2D" parent="QTE/Bar"]
+position = Vector2(296, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray10" type="Sprite2D" parent="QTE/Bar"]
+position = Vector2(328, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray11" type="Sprite2D" parent="QTE/Bar"]
+position = Vector2(360, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray12" type="Sprite2D" parent="QTE/Bar"]
+position = Vector2(392, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray13" type="Sprite2D" parent="QTE/Bar"]
+position = Vector2(424, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray14" type="Sprite2D" parent="QTE/Bar"]
+position = Vector2(456, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("3_s1dfe")
+
+[node name="Arrow" type="Sprite2D" parent="QTE"]
+position = Vector2(40, 312)
+scale = Vector2(2, 2)
+texture = ExtResource("5_hbhof")
+
+[node name="Green" type="Sprite2D" parent="QTE"]
+position = Vector2(40, 360)
+scale = Vector2(2, 2)
+texture = ExtResource("4_fp8xq")
+
+[node name="TakeResource" type="Control" parent="." node_paths=PackedStringArray("dialog_panel")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -778.0
+offset_top = -82.0
+offset_right = -187.0
+offset_bottom = 168.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("10_3p1b3")
+dialog_panel = NodePath("../SpeechBox")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TakeResource"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -327.5
+offset_top = -100.0
+offset_right = 44.5
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TakeResource/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 45
+
+[node name="Label" type="Label" parent="TakeResource/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+text = "Pay:
+- 1
+- 2"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TakeResource/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 70
+
+[node name="Pay" type="Button" parent="TakeResource/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Pay"
+
+[node name="Leave" type="Button" parent="TakeResource/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Leave"
+
+[node name="HealEnergy" type="Control" parent="." node_paths=PackedStringArray("dialog_panel")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -778.0
+offset_top = -82.0
+offset_right = -187.0
+offset_bottom = 168.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("12_8s7rq")
+dialog_panel = NodePath("../SpeechBox")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HealEnergy"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -327.5
+offset_top = -100.0
+offset_right = 44.5
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HealEnergy/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 45
+
+[node name="Label" type="Label" parent="HealEnergy/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+text = "Heal x Energy?"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HealEnergy/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 70
+
+[node name="Pay" type="Button" parent="HealEnergy/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Pay"
+
+[node name="Leave" type="Button" parent="HealEnergy/HBoxContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Leave"
+
+[node name="Exchange" type="Control" parent="." node_paths=PackedStringArray("dialog_panel", "qte_game")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("11_do576")
+dialog_panel = NodePath("../SpeechBox")
+qte_game = NodePath("../Negotiation")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Exchange"]
+layout_mode = 0
+offset_left = 214.0
+offset_top = 94.0
+offset_right = 905.0
+offset_bottom = 412.0
+
+[node name="GetItem" type="Label" parent="Exchange/VBoxContainer"]
+layout_mode = 2
+text = "Get: 1x <Item>
+For:"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Exchange/VBoxContainer"]
+layout_mode = 2
+
+[node name="PayItem" type="Label" parent="Exchange/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+text = "- 2x <item>"
+
+[node name="Gambling" type="Control" parent="Exchange"]
+anchors_preset = 0
+offset_left = 228.0
+offset_top = 419.0
+offset_right = 268.0
+offset_bottom = 459.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Exchange/Gambling"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 35
+
+[node name="Label" type="Label" parent="Exchange/Gambling/VBoxContainer"]
+layout_mode = 2
+text = "Exchange Multiplier"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Exchange/Gambling/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 50
+
+[node name="Minus" type="Button" parent="Exchange/Gambling/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = " - "
+
+[node name="Mult" type="Label" parent="Exchange/Gambling/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "x1"
+
+[node name="Plus" type="Button" parent="Exchange/Gambling/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = " + "
+
+[node name="Max" type="Button" parent="Exchange/Gambling/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Max
+"
+
+[node name="Start" type="Button" parent="Exchange/Gambling/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Start!"
+
+[node name="Result" type="Control" parent="Exchange"]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Exchange/Result"]
+layout_mode = 0
+offset_left = 415.0
+offset_top = 653.0
+offset_right = 525.0
+offset_bottom = 808.0
+theme_override_constants/separation = 25
+
+[node name="Label" type="Label" parent="Exchange/Result/VBoxContainer"]
+layout_mode = 2
+text = "you"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Okay" type="Button" parent="Exchange/Result/VBoxContainer"]
+layout_mode = 2
+text = "okay"
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="Exchange"]
+stream = ExtResource("15_1piu3")
+
+[node name="WinSound" type="AudioStreamPlayer" parent="Exchange"]
+stream = ExtResource("18_qcjhk")
+
+[node name="LoseSound" type="AudioStreamPlayer" parent="Exchange"]
+stream = ExtResource("17_oades")
+
+[node name="NewQTE" type="Node2D" parent="."]
+visible = false
+script = ExtResource("14_trs4o")
+zone_center = 0.49
+zone_size = 0.045
+speed = 0.5
+
+[node name="Background" type="Line2D" parent="NewQTE"]
+points = PackedVector2Array(154, 622, 210, 697, 147, 749, 226, 846, 294, 792, 526, 791, 587, 701, 665, 754, 651, 838, 564, 865)
+width = 41.5
+gradient = SubResource("Gradient_n8428")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Path2D" type="Path2D" parent="NewQTE/Background"]
+position = Vector2(-125, -51)
+curve = SubResource("Curve2D_mx8n5")
+
+[node name="CirclePath" type="PathFollow2D" parent="NewQTE/Background/Path2D"]
+position = Vector2(160, 745)
+rotation = 0.418468
+
+[node name="Ear" type="Sprite2D" parent="NewQTE"]
+position = Vector2(395, 789)
+texture = ExtResource("21_ai0gh")
+
+[node name="Circle" type="Polygon2D" parent="NewQTE"]
+position = Vector2(-81, -81)
+color = Color(0.91254, 0.777843, 1.54018e-06, 1)
+offset = Vector2(-368.59, -754.485)
+polygon = PackedVector2Array(353, 752, 369, 741, 384, 752, 376, 766, 360, 770)
+
+[node name="ProgressBar" type="ProgressBar" parent="NewQTE"]
+offset_left = 864.0
+offset_top = 527.0
+offset_right = 911.0
+offset_bottom = 926.0
+theme_override_constants/outline_size = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_wfkwm")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7ucy7")
+fill_mode = 3
+show_percentage = false
+
+[node name="HitSound" type="AudioStreamPlayer" parent="NewQTE"]
+stream = ExtResource("16_kl5iv")
+
+[node name="MissSound" type="AudioStreamPlayer" parent="NewQTE"]
+stream = ExtResource("17_nw5mr")
+
+[node name="ItemGain" type="AudioStreamPlayer" parent="NewQTE"]
+stream = ExtResource("18_qcjhk")
+volume_db = -15.0
+
+[node name="ExchangeQTE" type="Node2D" parent="."]
+visible = false
+script = ExtResource("15_g6ci7")
+target_color = Color(0.131609, 0.671009, 0.443906, 1)
+min_1 = 0.2
+
+[node name="Path" type="Path2D" parent="ExchangeQTE"]
+curve = SubResource("Curve2D_a8y2h")
+
+[node name="Follow" type="PathFollow2D" parent="ExchangeQTE/Path"]
+position = Vector2(128, 752)
+rotation = -0.848949
+loop = false
+
+[node name="Course" type="Line2D" parent="ExchangeQTE"]
+points = PackedVector2Array(98, 870, 224, 875, 121, 672, 192, 596, 310, 550, 430, 594, 479, 740, 567, 761)
+width = 19.875
+gradient = SubResource("Gradient_34a8j")
+joint_mode = 2
+
+[node name="Arrow" type="Sprite2D" parent="ExchangeQTE"]
+position = Vector2(70, 790)
+scale = Vector2(2, 2)
+texture = ExtResource("5_hbhof")
+
+[node name="Negotiation" type="Node2D" parent="."]
+position = Vector2(88, -134)
+script = ExtResource("16_j1jrf")
+
+[node name="Board" type="Node2D" parent="Negotiation"]
+
+[node name="QteGray" type="Sprite2D" parent="Negotiation/Board"]
+position = Vector2(276, 665)
+scale = Vector2(6, 6)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray3" type="Sprite2D" parent="Negotiation/Board"]
+material = SubResource("CanvasItemMaterial_sudjh")
+position = Vector2(468, 665)
+scale = Vector2(6, 6)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray2" type="Sprite2D" parent="Negotiation/Board"]
+position = Vector2(349, 598)
+scale = Vector2(6, 6)
+texture = ExtResource("17_8dgxe")
+offset = Vector2(3.83334, 11.1667)
+
+[node name="Center" type="Sprite2D" parent="Negotiation/Board"]
+material = SubResource("CanvasItemMaterial_sudjh")
+position = Vector2(372, 761)
+scale = Vector2(6, 6)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray5" type="Sprite2D" parent="Negotiation/Board"]
+position = Vector2(445, 694)
+scale = Vector2(6, 6)
+texture = ExtResource("17_8dgxe")
+offset = Vector2(3.83334, 11.1667)
+
+[node name="QteGray9" type="Sprite2D" parent="Negotiation/Board"]
+position = Vector2(253, 694)
+scale = Vector2(6, 6)
+texture = ExtResource("17_8dgxe")
+offset = Vector2(3.83334, 11.1667)
+
+[node name="QteGray6" type="Sprite2D" parent="Negotiation/Board"]
+material = SubResource("CanvasItemMaterial_sudjh")
+position = Vector2(276, 857)
+scale = Vector2(6, 6)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray8" type="Sprite2D" parent="Negotiation/Board"]
+material = SubResource("CanvasItemMaterial_sudjh")
+position = Vector2(468, 857)
+scale = Vector2(6, 6)
+texture = ExtResource("3_s1dfe")
+
+[node name="QteGray7" type="Sprite2D" parent="Negotiation/Board"]
+position = Vector2(349, 790)
+scale = Vector2(6, 6)
+texture = ExtResource("17_8dgxe")
+offset = Vector2(3.83334, 11.1667)
+
+[node name="Circle" type="Sprite2D" parent="Negotiation"]
+texture_filter = 1
+position = Vector2(370, 796)
+scale = Vector2(3, 3)
+texture = ExtResource("16_ink72")
+
+[node name="Body" type="Area2D" parent="Negotiation/Circle"]
+
+[node name="Me" type="CollisionShape2D" parent="Negotiation/Circle/Body"]
+position = Vector2(-0.166656, -0.166672)
+shape = SubResource("RectangleShape2D_6ale3")
+
+[node name="Arrow" type="Sprite2D" parent="Negotiation"]
+texture_filter = 1
+position = Vector2(76, -48)
+scale = Vector2(3, 3)
+texture = ExtResource("17_b2l5j")
+
+[node name="Body" type="Area2D" parent="Negotiation/Arrow"]
+
+[node name="Ouch" type="CollisionShape2D" parent="Negotiation/Arrow/Body"]
+position = Vector2(0.333332, 2.563e-06)
+shape = SubResource("RectangleShape2D_2esoy")
+
+[node name="ProgressBar" type="ProgressBar" parent="Negotiation"]
+offset_left = 776.0
+offset_top = 661.0
+offset_right = 823.0
+offset_bottom = 1060.0
+theme_override_constants/outline_size = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_wfkwm")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7ucy7")
+fill_mode = 3
+show_percentage = false
+
+[node name="HitSound" type="AudioStreamPlayer" parent="Negotiation"]
+stream = ExtResource("17_nw5mr")
+
+[node name="Chat" type="Control" parent="." node_paths=PackedStringArray("dialog_panel")]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("20_pdef0")
+dialog_panel = NodePath("../SpeechBox")
+
+[connection signal="pressed" from="TestJokes/HBoxContainer/VBoxContainer/HBoxContainer/Yes" to="TestJokes" method="_on_yes_pressed"]
+[connection signal="pressed" from="TestJokes/HBoxContainer/VBoxContainer/HBoxContainer/No" to="TestJokes" method="_on_no_pressed"]
+[connection signal="pressed" from="TakeResource/HBoxContainer/VBoxContainer/HBoxContainer/Pay" to="TakeResource" method="_on_pay_pressed"]
+[connection signal="pressed" from="TakeResource/HBoxContainer/VBoxContainer/HBoxContainer/Leave" to="TakeResource" method="_on_leave_pressed"]
+[connection signal="pressed" from="HealEnergy/HBoxContainer/VBoxContainer/HBoxContainer/Pay" to="HealEnergy" method="_on_pay_pressed"]
+[connection signal="pressed" from="HealEnergy/HBoxContainer/VBoxContainer/HBoxContainer/Leave" to="HealEnergy" method="_on_leave_pressed"]
+[connection signal="pressed" from="Exchange/Gambling/VBoxContainer/HBoxContainer/Minus" to="Exchange" method="_on_minus_pressed"]
+[connection signal="pressed" from="Exchange/Gambling/VBoxContainer/HBoxContainer/Plus" to="Exchange" method="_on_plus_pressed"]
+[connection signal="pressed" from="Exchange/Gambling/VBoxContainer/HBoxContainer/Max" to="Exchange" method="_on_max_pressed"]
+[connection signal="pressed" from="Exchange/Gambling/VBoxContainer/Start" to="Exchange" method="_on_start_pressed"]

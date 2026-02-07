@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dlpbugjywjbhc"
+path="res://.godot/imported/terrain_sideCliff.obj-5ec7797c0d3ac9112d77e378664d2449.mesh"
+
+[deps]
+
+files=["res://.godot/imported/terrain_sideCliff.obj-5ec7797c0d3ac9112d77e378664d2449.mesh"]
+
+source_file="res://space_obj/terrain_sideCliff.obj"
+dest_files=["res://.godot/imported/terrain_sideCliff.obj-5ec7797c0d3ac9112d77e378664d2449.mesh", "res://.godot/imported/terrain_sideCliff.obj-5ec7797c0d3ac9112d77e378664d2449.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

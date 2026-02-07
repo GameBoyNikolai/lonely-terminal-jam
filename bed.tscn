@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://3cp3e5yp5mne"]
+
+[ext_resource type="PackedScene" uid="uid://dhjcr64bj4fcb" path="res://spaceport/bed-single-cover.glb" id="1_3m7xs"]
+[ext_resource type="PackedScene" uid="uid://ctwmudnn0xh1u" path="res://spaceport/bed-single.glb" id="2_u0545"]
+[ext_resource type="Script" path="res://zzz.gd" id="3_q88v1"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="bed-single-cover3" parent="." instance=ExtResource("1_3m7xs")]
+transform = Transform3D(0.906308, 0, 0.422618, 0, 1, 0, -0.422618, 0, 0.906308, 0.0999998, 0.4, 0.4)
+
+[node name="bed-single3" parent="." instance=ExtResource("2_u0545")]
+transform = Transform3D(0.906308, 0, 0.422618, 0, 1, 0, -0.422618, 0, 0.906308, -9.68575e-08, 0.2, 0.2)
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+billboard = 2
+render_priority = 3
+outline_render_priority = 2
+text = "ZZZ"
+font_size = 47
+script = ExtResource("3_q88v1")

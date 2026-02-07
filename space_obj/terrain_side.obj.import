@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://86sl31uosgco"
+path="res://.godot/imported/terrain_side.obj-8f59350ed9d472854d57dd2579ba5835.mesh"
+
+[deps]
+
+files=["res://.godot/imported/terrain_side.obj-8f59350ed9d472854d57dd2579ba5835.mesh"]
+
+source_file="res://space_obj/terrain_side.obj"
+dest_files=["res://.godot/imported/terrain_side.obj-8f59350ed9d472854d57dd2579ba5835.mesh", "res://.godot/imported/terrain_side.obj-8f59350ed9d472854d57dd2579ba5835.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

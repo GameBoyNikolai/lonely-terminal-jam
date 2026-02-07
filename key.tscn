@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://c4u54gsg1dqhj"]
+
+[ext_resource type="Script" path="res://key.gd" id="1_ghggg"]
+[ext_resource type="PackedScene" uid="uid://dclb5cbtx502" path="res://spaceport/key.glb" id="1_minco"]
+[ext_resource type="ArrayMesh" uid="uid://bqtygffy5axgu" path="res://spaceport/key.obj" id="2_gf6v3"]
+
+[sub_resource type="Curve" id="Curve_qfp3r"]
+min_value = -360.0
+max_value = 360.0
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.631285, 298.957), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_k35qm"]
+height = 0.663715
+radius = 0.826112
+
+[node name="Key" type="Node3D"]
+script = ExtResource("1_ghggg")
+
+[node name="key2" parent="." instance=ExtResource("1_minco")]
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+lifetime = 0.67
+explosiveness = 0.03
+lifetime_randomness = 0.07
+mesh = ExtResource("2_gf6v3")
+emission_shape = 2
+emission_sphere_radius = 0.2
+direction = Vector3(1, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 1.0
+angular_velocity_min = -720.0
+angular_velocity_max = 720.0
+angular_velocity_curve = SubResource("Curve_qfp3r")
+angle_min = -198.1
+angle_max = 182.9
+scale_amount_min = 0.3
+scale_amount_max = 0.5
+hue_variation_min = -1.0
+hue_variation_max = 1.0
+
+[node name="Area3D" type="Area3D" parent="."]
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("CylinderShape3D_k35qm")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://po4almiqv028"]
+
+[ext_resource type="Script" path="res://music_player.gd" id="1_lo6m3"]
+[ext_resource type="AudioStream" uid="uid://c6xd7tghicdcw" path="res://Ambiance.wav" id="1_ojh60"]
+[ext_resource type="AudioStream" uid="uid://b3ge8oa420wo5" path="res://Talking.wav" id="3_4buq5"]
+
+[node name="MusicPlayer" type="Node3D"]
+script = ExtResource("1_lo6m3")
+
+[node name="Ambiance" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_ojh60")
+autoplay = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Ambiance"]
+
+[node name="Dialog" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_4buq5")

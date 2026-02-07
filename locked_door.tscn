@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://bxdv4aots718p"]
+
+[ext_resource type="Script" path="res://locked_door.gd" id="1_pmdl1"]
+[ext_resource type="PackedScene" uid="uid://bqrgbijku43rg" path="res://spaceport/door-single-closed.glb" id="2_1jdb4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s24nr"]
+size = Vector3(1, 0.7, 1.3)
+
+[node name="LockedDoor" type="Node3D"]
+script = ExtResource("1_pmdl1")
+
+[node name="door-single-closed2" parent="." instance=ExtResource("2_1jdb4")]
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.05)
+shape = SubResource("BoxShape3D_s24nr")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.2)
+visible = false
+billboard = 2
+text = "Unlock"
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dbistdhbm7ech"
+path="res://.godot/imported/terrain_rampLarge.obj-5512cb9612a3d0b4b30cbd725a7e1c9c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/terrain_rampLarge.obj-5512cb9612a3d0b4b30cbd725a7e1c9c.mesh"]
+
+source_file="res://space_obj/terrain_rampLarge.obj"
+dest_files=["res://.godot/imported/terrain_rampLarge.obj-5512cb9612a3d0b4b30cbd725a7e1c9c.mesh", "res://.godot/imported/terrain_rampLarge.obj-5512cb9612a3d0b4b30cbd725a7e1c9c.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

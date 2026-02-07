@@ -1,0 +1,123 @@
+[gd_scene load_steps=10 format=3 uid="uid://cffipxt0vihfq"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_50tdn"]
+[ext_resource type="PackedScene" uid="uid://qhrej0dhwjpk" path="res://spaceport/pipe.glb" id="1_xb4v2"]
+[ext_resource type="Script" path="res://HUD.gd" id="3_whvyo"]
+
+[sub_resource type="Gradient" id="Gradient_pkjob"]
+colors = PackedColorArray(0.260106, 0.517459, 0.432576, 1, 0.66592, 0.392984, 0.303984, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pjl2t"]
+frequency = 0.0391
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_iejga"]
+color_ramp = SubResource("Gradient_pkjob")
+noise = SubResource("FastNoiseLite_pjl2t")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jt4ra"]
+albedo_texture = SubResource("NoiseTexture2D_iejga")
+uv1_triplanar = true
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fq7k1"]
+radius = 0.411648
+height = 1.407
+
+[sub_resource type="Theme" id="Theme_r5gjq"]
+default_font_size = 24
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+collision_layer = 3
+script = ExtResource("1_50tdn")
+speed = 3.0
+cam_speed = 0.3
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="pipe2" parent="Pivot" instance=ExtResource("1_xb4v2")]
+transform = Transform3D(2.2, 0, 0, 0, 2.4, 0, 0, 0, 2.2, 0, 0.160203, 0)
+
+[node name="pipe" parent="Pivot/pipe2" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_jt4ra")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.714707, 0)
+shape = SubResource("CapsuleShape3D_fq7k1")
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+theme = SubResource("Theme_r5gjq")
+script = ExtResource("3_whvyo")
+
+[node name="HBoxContainer" type="VBoxContainer" parent="HUD"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -275.0
+offset_top = 98.0
+offset_right = -6.0
+offset_bottom = 519.0
+grow_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="jokes" type="Label" parent="HUD/HBoxContainer"]
+layout_mode = 2
+text = "Jokes: 0"
+
+[node name="sobstories" type="Label" parent="HUD/HBoxContainer"]
+layout_mode = 2
+text = "Sob Stories: 0"
+
+[node name="passwords" type="Label" parent="HUD/HBoxContainer"]
+layout_mode = 2
+text = "Passwords: 0"
+
+[node name="blackmail" type="Label" parent="HUD/HBoxContainer"]
+layout_mode = 2
+text = "Blackmail: 0"
+
+[node name="EnergyBar" type="HBoxContainer" parent="HUD"]
+layout_mode = 0
+offset_left = -798.0
+offset_top = 914.0
+offset_right = -37.0
+offset_bottom = 986.0
+theme_override_constants/separation = 40
+
+[node name="Label" type="Label" parent="HUD/EnergyBar"]
+layout_mode = 2
+text = "Energy"
+
+[node name="Control" type="Control" parent="HUD/EnergyBar"]
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="HUD/EnergyBar/Control"]
+layout_mode = 2
+offset_left = -4.0
+offset_top = 15.0
+offset_right = 615.0
+offset_bottom = 56.0
+color = Color(0.332881, 0.332881, 0.332881, 1)
+
+[node name="Energy" type="ColorRect" parent="HUD/EnergyBar/Control"]
+layout_mode = 2
+offset_left = -4.0
+offset_top = 15.0
+offset_right = 613.0
+offset_bottom = 56.0
+color = Color(0.258824, 1, 0.396078, 1)
+
+[node name="CameraPivot" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, 0, 3, 2)
+rotation_order = 0
+
+[connection signal="energy_changed" from="." to="HUD" method="_on_player_energy_changed"]
+[connection signal="inventory_changed" from="." to="HUD" method="_on_player_inventory_changed"]
+
+[editable path="Pivot/pipe2"]

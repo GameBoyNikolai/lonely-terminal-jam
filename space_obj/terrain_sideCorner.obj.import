@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dp8d43vuxp6sm"
+path="res://.godot/imported/terrain_sideCorner.obj-1477303aaa294e0ebbab941b29a9a460.mesh"
+
+[deps]
+
+files=["res://.godot/imported/terrain_sideCorner.obj-1477303aaa294e0ebbab941b29a9a460.mesh"]
+
+source_file="res://space_obj/terrain_sideCorner.obj"
+dest_files=["res://.godot/imported/terrain_sideCorner.obj-1477303aaa294e0ebbab941b29a9a460.mesh", "res://.godot/imported/terrain_sideCorner.obj-1477303aaa294e0ebbab941b29a9a460.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false
